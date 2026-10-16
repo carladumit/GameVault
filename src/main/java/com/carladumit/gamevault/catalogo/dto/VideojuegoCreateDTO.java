@@ -1,6 +1,5 @@
 package com.carladumit.gamevault.catalogo.dto;
 
-import com.carladumit.gamevault.catalogo.Videojuego;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;

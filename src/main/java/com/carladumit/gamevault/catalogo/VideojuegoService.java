@@ -1,0 +1,77 @@
+package com.carladumit.gamevault.catalogo;
+
+import com.carladumit.gamevault.catalogo.dto.VideojuegoCreateDTO;
+import com.carladumit.gamevault.catalogo.dto.VideojuegoResponseDTO;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class VideojuegoService {
+    private final VideojuegoRepository videojuegoRepository;
+    private final EstudioRepository estudioRepository;
+
+    @Transactional(readOnly = true)
+    public VideojuegoResponseDTO findById(Long id) {
+        return videojuegoRepository.findById(id)
+                .map(this::mapToDTO)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
+    }
+
+    private VideojuegoResponseDTO mapToDTO(Videojuego v) {
+        return new VideojuegoResponseDTO(
+                v.getId(), v.getTitulo(), v.getPrecio(), v.getFechaLanzamiento(), v.getEstudio().getNombre()
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<VideojuegoResponseDTO> findAll() {
+        return videojuegoRepository.findAll()
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
+
+    @Transactional
+    public VideojuegoResponseDTO create(VideojuegoCreateDTO dto) {
+        Estudio estudio = estudioRepository.findById(dto.estudioId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
+
+        Videojuego v = new Videojuego();
+        v.setTitulo(dto.titulo());
+        v.setPrecio(dto.precio());
+        v.setFechaLanzamiento(dto.fechaLanzamiento());
+        v.setEstudio(estudio);
+
+        return mapToDTO(videojuegoRepository.save(v));
+    }
+
+    @Transactional
+    public VideojuegoResponseDTO update(Long id, VideojuegoCreateDTO dto) {
+        Videojuego v = videojuegoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
+
+        Estudio estudio = estudioRepository.findById(dto.estudioId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
+
+        v.setTitulo(dto.titulo());
+        v.setPrecio(dto.precio());
+        v.setFechaLanzamiento(dto.fechaLanzamiento());
+        v.setEstudio(estudio);
+
+        return mapToDTO(videojuegoRepository.save(v));
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        if (!videojuegoRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado");
+        }
+        videojuegoRepository.deleteById(id);
+    }
+}

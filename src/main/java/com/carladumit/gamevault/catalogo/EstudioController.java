@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/videojuegos")
+@RequestMapping("/api/v1/estudios")
 @RequiredArgsConstructor
 public class EstudioController {
     private final EstudioService estudioService;

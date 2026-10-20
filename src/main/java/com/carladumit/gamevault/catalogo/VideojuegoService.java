@@ -74,4 +74,12 @@ public class VideojuegoService {
         }
         videojuegoRepository.deleteById(id);
     }
+
+    @Transactional(readOnly = true)
+    public List<VideojuegoResponseDTO> getTopNovedades() {
+        return videojuegoRepository.findTop5ByOrderByFechaLanzamientoDesc()
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
 }

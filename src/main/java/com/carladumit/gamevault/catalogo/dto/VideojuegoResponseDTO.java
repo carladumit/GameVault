@@ -5,7 +5,7 @@ import java.time.LocalDate;
 
 public record VideojuegoResponseDTO(
         Long id,
-        String nombre,
+        String titulo,
         BigDecimal precio,
         LocalDate fechaLanzamiento,
         String nombreEstudio

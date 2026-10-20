@@ -52,7 +52,7 @@ public class EstudioControllerTest {
                 .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
 
         mockMvc.perform(get("/api/v1/estudios/999"))
-                .andExpect(status().isOk());
+                .andExpect(status().isNotFound());
     }
 
     @Test

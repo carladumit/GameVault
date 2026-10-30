@@ -1,12 +1,17 @@
 package com.carladumit.gamevault.catalogo;
 
 import com.carladumit.gamevault.catalogo.dto.VideojuegoCreateDTO;
+import com.carladumit.gamevault.catalogo.dto.VideojuegoFiltroDTO;
 import com.carladumit.gamevault.catalogo.dto.VideojuegoResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,13 +24,16 @@ import java.util.List;
 public class VideojuegoController {
     private final VideojuegoService videojuegoService;
 
-    @Operation(summary = "Listar todos los videojuegos")
+    @Operation(summary = "Listar videojuegos, con filtros opcionales y paginación")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Lista de videojuegos (puede estar vacía)")
+            @ApiResponse(responseCode = "200", description = "Página de videojuegos que cumplen los filtros indicados (puede estar vacía)")
     })
     @GetMapping
-    public ResponseEntity<List<VideojuegoResponseDTO>> getAll() {
-        return ResponseEntity.ok(videojuegoService.findAll());
+    public ResponseEntity<Page<VideojuegoResponseDTO>> getAll(
+            @ParameterObject @ModelAttribute VideojuegoFiltroDTO filtro,
+            @ParameterObject @PageableDefault(size = 5) Pageable pageable
+    ) {
+        return ResponseEntity.ok(videojuegoService.findAllPaginated(filtro, pageable));
     }
 
     @Operation(summary = "Obtener un videojuego por su id")
@@ -79,4 +87,6 @@ public class VideojuegoController {
     public ResponseEntity<List<VideojuegoResponseDTO>> getTopNovedades() {
         return ResponseEntity.ok(videojuegoService.getTopNovedades());
     }
+
+
 }

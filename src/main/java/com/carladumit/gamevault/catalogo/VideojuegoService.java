@@ -1,8 +1,12 @@
 package com.carladumit.gamevault.catalogo;
 
 import com.carladumit.gamevault.catalogo.dto.VideojuegoCreateDTO;
+import com.carladumit.gamevault.catalogo.dto.VideojuegoFiltroDTO;
 import com.carladumit.gamevault.catalogo.dto.VideojuegoResponseDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,14 +31,6 @@ public class VideojuegoService {
         return new VideojuegoResponseDTO(
                 v.getId(), v.getTitulo(), v.getPrecio(), v.getFechaLanzamiento(), v.getEstudio().getNombre()
         );
-    }
-
-    @Transactional(readOnly = true)
-    public List<VideojuegoResponseDTO> findAll() {
-        return videojuegoRepository.findAll()
-                .stream()
-                .map(this::mapToDTO)
-                .toList();
     }
 
     @Transactional
@@ -81,5 +77,17 @@ public class VideojuegoService {
                 .stream()
                 .map(this::mapToDTO)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public Page<VideojuegoResponseDTO> findAllPaginated(VideojuegoFiltroDTO filtro, Pageable pageable) {
+        Specification<Videojuego> spec = Specification
+                .where(VideojuegoSpecifications.tituloContiene(filtro.titulo()))
+                .and(VideojuegoSpecifications.precioMayorOIgualA(filtro.precioMin()))
+                .and(VideojuegoSpecifications.precioMenorOIgualA(filtro.precioMax()))
+                .and(VideojuegoSpecifications.perteneceAlEstudio(filtro.estudioId()));
+
+        return videojuegoRepository.findAll(spec, pageable)
+                .map(this::mapToDTO);
     }
 }

@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -41,13 +43,15 @@ class VideojuegoControllerTest {
     private VideojuegoService videojuegoService;
 
     @Test
-    void getAll_DebeDevolverListaDeVideojuegos() throws Exception {
+    void getAll_DebeDevolverVideojuegosPaginados() throws Exception {
         var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games");
-        when(videojuegoService.findAll()).thenReturn(List.of(dto));
+        Page<VideojuegoResponseDTO> pagina = new PageImpl<>(List.of(dto));
+
+        when(videojuegoService.findAllPaginated(any(), any())).thenReturn(pagina);
 
         mockMvc.perform(get("/api/v1/videojuegos"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].titulo").value("Hades"));
+                .andExpect(jsonPath("$.content[0].titulo").value("Hades"));
     }
 
     @Test

@@ -6,10 +6,14 @@ spring:
     url: jdbc:postgresql://postgres:5432/gamevault_db
     username: gamevault_user
     password: password123
+  sql:
+    init:
+      mode: always
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+    defer-datasource-initialization: true
 springdoc:
   swagger-ui:
     path: /documentacion

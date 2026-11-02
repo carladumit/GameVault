@@ -1,6 +1,8 @@
 package com.carladumit.gamevault.catalogo;
 
 import com.carladumit.gamevault.catalogo.dto.EstudioCreateDTO;
+import com.carladumit.gamevault.catalogo.dto.EstudioRankingConPosicionDTO;
+import com.carladumit.gamevault.catalogo.dto.EstudioRankingDTO;
 import com.carladumit.gamevault.catalogo.dto.EstudioResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -14,13 +16,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EstudioService {
     private final EstudioRepository estudioRepository;
-
-    @Transactional(readOnly = true)
-    public EstudioResponseDTO findById(Long id) {
-        return estudioRepository.findById(id)
-                .map(this::mapToDTO)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
-    }
 
     private EstudioResponseDTO mapToDTO(Estudio e) {
         return new EstudioResponseDTO(
@@ -36,9 +31,15 @@ public class EstudioService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public EstudioResponseDTO findById(Long id) {
+        return estudioRepository.findById(id)
+                .map(this::mapToDTO)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
+    }
+
     @Transactional
     public EstudioResponseDTO create(EstudioCreateDTO dto) {
-
         Estudio e = new Estudio();
         e.setNombre(dto.nombre());
         e.setPais(dto.pais());
@@ -63,6 +64,26 @@ public class EstudioService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado");
         }
         estudioRepository.deleteById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public List<EstudioRankingDTO> obtenerRanking() {
+        return estudioRepository.rankingPorNumeroDeVideojuegos()
+                .stream()
+                .map(e -> new EstudioRankingDTO(e.getNombre(), e.getVideojuegos().size()))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<EstudioRankingConPosicionDTO> obtenerRankingConPosicion() {
+        return estudioRepository.rankingConPosicion()
+                .stream()
+                .map(fila -> new EstudioRankingConPosicionDTO(
+                        (String) fila[0],
+                        ((Number) fila[1]).intValue(),
+                        ((Number) fila[2]).intValue()
+                ))
+                .toList();
     }
 }
 

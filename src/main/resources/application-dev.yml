@@ -2,13 +2,14 @@ spring:
   config:
     activate:
       on-profile: dev
+    import: "optional:application-dev-local.yml"
   datasource:
     url: jdbc:postgresql://postgres:5432/gamevault_db
     username: gamevault_user
     password: password123
   sql:
     init:
-      mode: always
+      mode: never
   jpa:
     hibernate:
       ddl-auto: update

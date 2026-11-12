@@ -1,8 +1,8 @@
-package com.carladumit.gamevault.security;
+package com.carladumit.gamevault.security.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record RegisterRequestDTO(
+public record LoginRequestDTO(
         @NotBlank(message = "El nombre de usuario no puede estar vacío") String username,
         @NotBlank(message = "La contraseña no puede estar vacía") String password
 ) {}

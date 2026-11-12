@@ -19,3 +19,6 @@ springdoc:
   swagger-ui:
     path: /documentacion
     operations-sorter: method
+gamevault:
+  jwt:
+    expiration-minutes: 60

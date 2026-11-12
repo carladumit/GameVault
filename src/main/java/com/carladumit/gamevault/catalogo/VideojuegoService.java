@@ -20,17 +20,17 @@ public class VideojuegoService {
     private final VideojuegoRepository videojuegoRepository;
     private final EstudioRepository estudioRepository;
 
+    private VideojuegoResponseDTO mapToDTO(Videojuego v) {
+        return new VideojuegoResponseDTO(
+                v.getId(), v.getTitulo(), v.getPrecio(), v.getFechaLanzamiento(), v.getEstudio().getNombre(), v.getDetallesPlataforma()
+        );
+    }
+
     @Transactional(readOnly = true)
     public VideojuegoResponseDTO findById(Long id) {
         return videojuegoRepository.findById(id)
                 .map(this::mapToDTO)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
-    }
-
-    private VideojuegoResponseDTO mapToDTO(Videojuego v) {
-        return new VideojuegoResponseDTO(
-                v.getId(), v.getTitulo(), v.getPrecio(), v.getFechaLanzamiento(), v.getEstudio().getNombre(), v.getDetallesPlataforma()
-        );
     }
 
     @Transactional
@@ -106,4 +106,19 @@ public class VideojuegoService {
     public int aplicarDescuento(Long estudioId) {
         return videojuegoRepository.aplicarDescuento(estudioId);
     }
+
+    @Transactional(readOnly = true)
+    public List<VideojuegoResponseDTO> buscarPorPlataformaNativo(String plataforma) {
+        return videojuegoRepository.buscarPorPlataformaNativo(plataforma).stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<VideojuegoResponseDTO> buscarPorIdAppSwitchNativo(String idApp) {
+        return videojuegoRepository.buscarPorIdAppSwitchNativo(idApp).stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
+
 }

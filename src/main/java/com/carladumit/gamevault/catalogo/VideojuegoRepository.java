@@ -19,4 +19,17 @@ public interface VideojuegoRepository extends JpaRepository<Videojuego, Long>, J
     @Transactional
     @Query("UPDATE Videojuego v SET v.precio = v.precio * 0.9 WHERE v.estudio.id = :estudioId")
     int aplicarDescuento(@Param("estudioId") Long estudioId);
+
+    @Query(value = """
+            SELECT * FROM videojuego
+            WHERE jsonb_exists(detalles_plataforma, :plataforma)           
+            """, nativeQuery = true)
+    List<Videojuego> buscarPorPlataformaNativo(@Param("plataforma") String plataforma);
+
+    @Query(value = """
+            SELECT * FROM videojuego
+            WHERE detalles_plataforma -> 'switch' ->> 'idApp' = :idApp       
+            """, nativeQuery = true)
+    List<Videojuego> buscarPorIdAppSwitchNativo(@Param("idApp") String idApp);
+
 }

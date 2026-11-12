@@ -1,3 +1,5 @@
 libreria:
   admin:
     password: pon-aqui-tu-contraseña
+  jwt:
+    secret: pon-aqui-tu-propio-secreto

@@ -1,0 +1,14 @@
+spring:
+ jpa:
+  hibernate:
+   ddl-auto: create
+ sql:
+  init:
+   mode: never
+
+gamevault:
+ admin:
+  password: admintest123
+ jwt:
+  secret: 479a04513e65e5c41098776d58faa745f210bc0a8cbaca582a328bd090279c48
+  expiration-minutes: 60

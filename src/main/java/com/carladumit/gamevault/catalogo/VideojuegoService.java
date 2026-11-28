@@ -97,7 +97,8 @@ public class VideojuegoService {
 
     @Transactional(readOnly = true)
     public List<VideojuegoResponseDTO> buscarPorEstudio(String nombreEstudio) {
-        return videojuegoRepository.buscarPorNombreDeEstudio(nombreEstudio).stream()
+        return videojuegoRepository.buscarPorNombreDeEstudio(nombreEstudio)
+                .stream()
                 .map(this::mapToDTO)
                 .toList();
     }
@@ -109,14 +110,16 @@ public class VideojuegoService {
 
     @Transactional(readOnly = true)
     public List<VideojuegoResponseDTO> buscarPorPlataformaNativo(String plataforma) {
-        return videojuegoRepository.buscarPorPlataformaNativo(plataforma).stream()
+        return videojuegoRepository.buscarPorPlataformaNativo(plataforma)
+                .stream()
                 .map(this::mapToDTO)
                 .toList();
     }
 
     @Transactional(readOnly = true)
     public List<VideojuegoResponseDTO> buscarPorIdAppSwitchNativo(String idApp) {
-        return videojuegoRepository.buscarPorIdAppSwitchNativo(idApp).stream()
+        return videojuegoRepository.buscarPorIdAppSwitchNativo(idApp)
+                .stream()
                 .map(this::mapToDTO)
                 .toList();
     }

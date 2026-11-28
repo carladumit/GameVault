@@ -20,7 +20,7 @@ public record VideojuegoCreateDTO(
         LocalDate fechaLanzamiento,
 
         @NotNull (message = "El id de estudio es obligatorio")
-        @Positive (message = "El id de estudi0 debe ser positivo")
+        @Positive (message = "El id de estudio debe ser positivo")
         Long estudioId,
 
         Map<String, Object>detallesPlataforma

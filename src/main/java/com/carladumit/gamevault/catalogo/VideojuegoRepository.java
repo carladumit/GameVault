@@ -22,14 +22,14 @@ public interface VideojuegoRepository extends JpaRepository<Videojuego, Long>, J
 
     @Query(value = """
             SELECT * FROM videojuego
-            WHERE jsonb_exists(detalles_plataforma, :plataforma)           
+            WHERE jsonb_exists(detalles_plataforma, :plataforma)
             """, nativeQuery = true)
     List<Videojuego> buscarPorPlataformaNativo(@Param("plataforma") String plataforma);
 
     @Query(value = """
             SELECT * FROM videojuego
-            WHERE detalles_plataforma -> 'switch' ->> 'idApp' = :idApp       
-            """, nativeQuery = true)
+            WHERE detalles_plataforma -> 'switch' ->> 'idApp' = :idApp
+""", nativeQuery = true)
     List<Videojuego> buscarPorIdAppSwitchNativo(@Param("idApp") String idApp);
 
 }

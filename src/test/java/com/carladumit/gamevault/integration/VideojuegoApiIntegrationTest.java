@@ -226,7 +226,7 @@ class VideojuegoApiIntegrationTest {
 
         String userToken = JsonPath.read(login, "$.accessToken");
 
-        mockMvc.perform(post("/api/v1/videojuegos")
+        mockMvc.perform(put("/api/v1/videojuegos")
                         .header("Authorization", "Bearer " + userToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""

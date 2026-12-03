@@ -1,6 +1,9 @@
 package com.carladumit.gamevault.catalogo.dto;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public record VideojuegoFiltroDTO(
         String titulo,
@@ -8,5 +11,6 @@ public record VideojuegoFiltroDTO(
         BigDecimal precioMax,
         Long estudioId,
         String plataforma,
-        String idAppSwitch
+        String idAppSwitch,
+        @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaDesde
 ) {}

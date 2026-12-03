@@ -134,4 +134,33 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
+
+    /**
+     * // Handler 9 — cuerpo JSON ilegible o con valores de formato incorrecto
+     * @ExceptionHandler(HttpMessageNotReadableException.class)
+     * public ResponseEntity<ErrorResponse> handleHttpMessageNotReadable(
+     *         HttpMessageNotReadableException ex, HttpServletRequest request) {
+     *
+     *     ErrorResponse response = new ErrorResponse(
+     *             LocalDateTime.now().toString(), 400, "Petición inválida",
+     *             "El cuerpo de la petición no es un JSON válido o contiene valores con formato incorrecto",
+     *             request.getRequestURI()
+     *     );
+     *     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+     * }
+     *
+     *
+    // Handler 10 — falta un @RequestParam obligatorio
+     @ExceptionHandler(MissingServletRequestParameterException.class)
+     public ResponseEntity<ErrorResponse> handleMissingParam(
+     MissingServletRequestParameterException ex, HttpServletRequest request) {
+
+     ErrorResponse response = new ErrorResponse(
+     LocalDateTime.now().toString(), 400, "Parámetro obligatorio",
+     "Falta el parámetro obligatorio '%s'".formatted(ex.getParameterName()),
+     request.getRequestURI()
+     );
+     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+     }
+     */
 }

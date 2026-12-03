@@ -3,6 +3,7 @@ package com.carladumit.gamevault.catalogo;
 
 import org.springframework.data.jpa.domain.Specification;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public final class VideojuegoSpecifications {
 
@@ -74,6 +75,14 @@ public final class VideojuegoSpecifications {
                         ),
                         idApp
                 );
+    }
+
+    public static Specification<Videojuego> fechaLanzamientoPosteriorA(LocalDate fechaDesde) {
+        if (fechaDesde == null) {
+            return Specification.unrestricted();
+        }
+        return (root, query, criteriaBuilder) ->
+                criteriaBuilder.greaterThanOrEqualTo(root.get("fechaLanzamiento"), fechaDesde);
     }
 
 }

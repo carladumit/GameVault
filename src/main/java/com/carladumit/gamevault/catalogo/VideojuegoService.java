@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -89,7 +90,8 @@ public class VideojuegoService {
                 .and(VideojuegoSpecifications.precioMenorOIgualA(filtro.precioMax()))
                 .and(VideojuegoSpecifications.perteneceAlEstudio(filtro.estudioId()))
                 .and(VideojuegoSpecifications.disponibleEnPlataforma(filtro.plataforma()))
-                .and(VideojuegoSpecifications.conIdAppSwitch(filtro.idAppSwitch()));
+                .and(VideojuegoSpecifications.conIdAppSwitch(filtro.idAppSwitch()))
+                .and(VideojuegoSpecifications.fechaLanzamientoPosteriorA(filtro.fechaDesde()));
 
         return videojuegoRepository.findAll(spec, pageable)
                 .map(this::mapToDTO);
@@ -124,4 +126,11 @@ public class VideojuegoService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<VideojuegoResponseDTO>getMasBaratos(Long id, BigDecimal precioMax) {
+        return videojuegoRepository.findByEstudioIdAndPrecioLessThanOrderByPrecioAsc(id, precioMax)
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
 }

@@ -1,14 +1,12 @@
 package com.carladumit.gamevault.catalogo;
 
-import com.carladumit.gamevault.catalogo.dto.EstudioCreateDTO;
-import com.carladumit.gamevault.catalogo.dto.EstudioRankingConPosicionDTO;
-import com.carladumit.gamevault.catalogo.dto.EstudioRankingDTO;
-import com.carladumit.gamevault.catalogo.dto.EstudioResponseDTO;
+import com.carladumit.gamevault.catalogo.dto.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -88,6 +86,15 @@ public class EstudioController {
     @GetMapping("/ranking-con-posicion")
     public ResponseEntity<List<EstudioRankingConPosicionDTO>> getRankingConPosicion() {
         return ResponseEntity.ok(estudioService.obtenerRankingConPosicion());
+    }
+
+    @Operation(summary = "Buscar estudios con filtros opcionales")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Estudios que cumplen los filtros indicados (puede estar vacía)")
+    })
+    @GetMapping("/buscar")
+    public ResponseEntity<List<EstudioResponseDTO>> getAll(@ParameterObject @ModelAttribute EstudioFiltroDTO filtro){
+        return ResponseEntity.ok(estudioService.findByFiltro(filtro));
     }
 }
 

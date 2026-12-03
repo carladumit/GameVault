@@ -16,6 +16,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -124,5 +125,16 @@ public class VideojuegoController {
     @GetMapping("/por-idapp-switch-nativo")
     public ResponseEntity<List<VideojuegoResponseDTO>> getPorIdAppSwitchNativo(@RequestParam String idApp) {
         return ResponseEntity.ok(videojuegoService.buscarPorIdAppSwitchNativo(idApp));
+    }
+
+    @Operation(summary = "Filtrar los videojuegos de un estudio más baratos que un precio, de menor a mayor precio")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Listado obtenido correctamente"),
+            @ApiResponse(responseCode = "400", description = "Falta un parámetro o tiene un tipo inválido")
+
+    })
+    @GetMapping("/{estudioId}/mas-baratos/")
+    public ResponseEntity<List<VideojuegoResponseDTO>> getMasBaratos(@PathVariable Long estudioId, @RequestParam BigDecimal precioMax) {
+        return ResponseEntity.ok(videojuegoService.getMasBaratos(estudioId, precioMax));
     }
 }

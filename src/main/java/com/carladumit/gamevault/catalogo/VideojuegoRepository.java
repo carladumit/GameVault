@@ -7,10 +7,13 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface VideojuegoRepository extends JpaRepository<Videojuego, Long>, JpaSpecificationExecutor<Videojuego> {
     List<Videojuego> findTop5ByOrderByFechaLanzamientoDesc();
+
+    List<Videojuego> findByEstudioIdAndPrecioLessThanOrderByPrecioAsc(Long id, BigDecimal precioMax);
 
     @Query("SELECT v FROM Videojuego v WHERE v.estudio.nombre = :nombreEstudio")
     List<Videojuego> buscarPorNombreDeEstudio(@Param("nombreEstudio") String nombreEstudio);

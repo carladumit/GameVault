@@ -1,10 +1,10 @@
 package com.carladumit.gamevault.catalogo;
 
-import com.carladumit.gamevault.catalogo.dto.EstudioCreateDTO;
-import com.carladumit.gamevault.catalogo.dto.EstudioRankingConPosicionDTO;
-import com.carladumit.gamevault.catalogo.dto.EstudioRankingDTO;
-import com.carladumit.gamevault.catalogo.dto.EstudioResponseDTO;
+import com.carladumit.gamevault.catalogo.dto.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -83,6 +83,18 @@ public class EstudioService {
                         ((Number) fila[1]).intValue(),
                         ((Number) fila[2]).intValue()
                 ))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<EstudioResponseDTO> findByFiltro(EstudioFiltroDTO filtro) {
+        Specification<Estudio> spec = Specification
+                .where(EstudioSpecifications.nombreContiene(filtro.nombre()))
+                .and(EstudioSpecifications.paisContiene(filtro.pais()));
+
+        return estudioRepository.findAll(spec)
+                .stream()
+                .map(this::mapToDTO)
                 .toList();
     }
 }

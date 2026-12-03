@@ -1,11 +1,12 @@
 package com.carladumit.gamevault.catalogo;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 
-public interface EstudioRepository extends JpaRepository<Estudio, Long> {
+public interface EstudioRepository extends JpaRepository<Estudio, Long> , JpaSpecificationExecutor<Estudio> {
     @Query("SELECT e FROM Estudio e JOIN e.videojuegos v GROUP BY e ORDER BY COUNT(v) DESC, e.nombre ASC")
     List<Estudio> rankingPorNumeroDeVideojuegos();
 
